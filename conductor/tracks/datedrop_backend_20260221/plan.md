@@ -4,9 +4,9 @@
 - [x] Task: Initialize Go module and project structure (4f4096d)
     - [x] Run `go mod init`
     - [x] Create initial directory structure (cmd, internal, pkg)
-- [ ] Task: Define DateDrop data model
-    - [ ] Write tests for DateDrop model validation
-    - [ ] Implement DateDrop struct and validation logic
+- [x] Task: Define DateDrop data model (902237d)
+    - [x] Write tests for DateDrop model validation
+    - [x] Implement DateDrop struct and validation logic
 - [ ] Task: Implement in-memory storage
     - [ ] Write failing tests for in-memory store CRUD operations
     - [ ] Implement thread-safe in-memory store
