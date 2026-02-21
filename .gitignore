@@ -1,0 +1,15 @@
+# Binaries
+bin/
+
+# Vendor
+vendor/
+
+# Tests
+*.test
+
+# Coverage
+coverage.out
+
+# OS files
+.DS_Store
+Thumbs.db
