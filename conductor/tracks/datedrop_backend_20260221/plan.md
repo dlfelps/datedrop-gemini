@@ -1,0 +1,36 @@
+# Implementation Plan: Implement core DateDrop backend and mock data ingestion
+
+## Phase 1: Project Scaffolding & Data Model
+- [ ] Task: Initialize Go module and project structure
+    - [ ] Run `go mod init`
+    - [ ] Create initial directory structure (cmd, internal, pkg)
+- [ ] Task: Define DateDrop data model
+    - [ ] Write tests for DateDrop model validation
+    - [ ] Implement DateDrop struct and validation logic
+- [ ] Task: Implement in-memory storage
+    - [ ] Write failing tests for in-memory store CRUD operations
+    - [ ] Implement thread-safe in-memory store
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Data Model' (Protocol in workflow.md)
+
+## Phase 2: Core API Implementation
+- [ ] Task: Implement Create DateDrop endpoint
+    - [ ] Write failing tests for Create DateDrop API
+    - [ ] Implement Create DateDrop handler
+- [ ] Task: Implement List and Get DateDrop endpoints
+    - [ ] Write failing tests for List and Get APIs
+    - [ ] Implement List and Get handlers
+- [ ] Task: Implement Update and Delete DateDrop endpoints
+    - [ ] Write failing tests for Update and Delete APIs
+    - [ ] Implement Update and Delete handlers
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Core API Implementation' (Protocol in workflow.md)
+
+## Phase 3: Data Ingestion & Testing
+- [ ] Task: Implement mock data ingestion script
+    - [ ] Write failing tests for data ingestion logic
+    - [ ] Implement script to populate in-memory store from JSON/mock data
+- [ ] Task: Implement system reset functionality
+    - [ ] Write tests for system reset
+    - [ ] Implement endpoint/logic to clear in-memory data
+- [ ] Task: Final Integration Testing
+    - [ ] Write and run end-to-end integration tests for the full backend flow
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Data Ingestion & Testing' (Protocol in workflow.md)
