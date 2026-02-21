@@ -7,9 +7,9 @@
 - [x] Task: Define DateDrop data model (902237d)
     - [x] Write tests for DateDrop model validation
     - [x] Implement DateDrop struct and validation logic
-- [ ] Task: Implement in-memory storage
-    - [ ] Write failing tests for in-memory store CRUD operations
-    - [ ] Implement thread-safe in-memory store
+- [x] Task: Implement in-memory storage (13032d4)
+    - [x] Write failing tests for in-memory store CRUD operations
+    - [x] Implement thread-safe in-memory store
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Data Model' (Protocol in workflow.md)
 
 ## Phase 2: Core API Implementation
