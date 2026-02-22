@@ -130,3 +130,95 @@ func TestAPIMethodErrors(t *testing.T) {
 		})
 	}
 }
+
+func TestUpdateDateDropAPI(t *testing.T) {
+	s := NewInMemoryStore()
+	h := NewHandler(s)
+
+	s.Create(&DateDrop{ID: "test-id", User1ID: "u1", User2ID: "u2", Score: 0.5})
+
+	payload := map[string]interface{}{
+		"id":       "test-id",
+		"user1_id": "u1",
+		"user2_id": "u2",
+		"score":    0.99,
+	}
+	body, _ := json.Marshal(payload)
+
+	req, _ := http.NewRequest("PUT", "/datedrops/test-id", bytes.NewBuffer(body))
+	rr := httptest.NewRecorder()
+
+	http.HandlerFunc(h.Update).ServeHTTP(rr, req)
+
+	if status := rr.Code; status != http.StatusOK {
+		t.Errorf("wrong status code: got %v want %v", status, http.StatusOK)
+	}
+
+	got, _ := s.Get("test-id")
+	if got.Score != 0.99 {
+		t.Errorf("expected score 0.99, got %f", got.Score)
+	}
+}
+
+func TestDeleteDateDropAPI(t *testing.T) {
+	s := NewInMemoryStore()
+	h := NewHandler(s)
+
+	s.Create(&DateDrop{ID: "test-id", User1ID: "u1", User2ID: "u2", Score: 0.5})
+
+	req, _ := http.NewRequest("DELETE", "/datedrops/test-id", nil)
+	rr := httptest.NewRecorder()
+
+	http.HandlerFunc(h.Delete).ServeHTTP(rr, req)
+
+	if status := rr.Code; status != http.StatusNoContent {
+		t.Errorf("wrong status code: got %v want %v", status, http.StatusNoContent)
+	}
+
+	_, err := s.Get("test-id")
+	if err == nil {
+		t.Error("expected error getting deleted item, got nil")
+	}
+}
+
+func TestUpdateDeleteErrors(t *testing.T) {
+	s := NewInMemoryStore()
+	h := NewHandler(s)
+
+	t.Run("Update Not Found", func(t *testing.T) {
+		body, _ := json.Marshal(DateDrop{ID: "missing", User1ID: "a", User2ID: "b", Score: 0.5})
+		req, _ := http.NewRequest("PUT", "/datedrops/missing", bytes.NewBuffer(body))
+		rr := httptest.NewRecorder()
+		http.HandlerFunc(h.Update).ServeHTTP(rr, req)
+		if rr.Code != http.StatusNotFound {
+			t.Errorf("expected 404, got %d", rr.Code)
+		}
+	})
+
+	t.Run("Delete Not Found", func(t *testing.T) {
+		req, _ := http.NewRequest("DELETE", "/datedrops/missing", nil)
+		rr := httptest.NewRecorder()
+		http.HandlerFunc(h.Delete).ServeHTTP(rr, req)
+		if rr.Code != http.StatusNotFound {
+			t.Errorf("expected 404, got %d", rr.Code)
+		}
+	})
+
+	t.Run("Update ID Required", func(t *testing.T) {
+		req, _ := http.NewRequest("PUT", "/datedrops/", nil)
+		rr := httptest.NewRecorder()
+		http.HandlerFunc(h.Update).ServeHTTP(rr, req)
+		if rr.Code != http.StatusBadRequest {
+			t.Errorf("expected 400, got %d", rr.Code)
+		}
+	})
+
+	t.Run("Delete ID Required", func(t *testing.T) {
+		req, _ := http.NewRequest("DELETE", "/datedrops/", nil)
+		rr := httptest.NewRecorder()
+		http.HandlerFunc(h.Delete).ServeHTTP(rr, req)
+		if rr.Code != http.StatusBadRequest {
+			t.Errorf("expected 400, got %d", rr.Code)
+		}
+	})
+}

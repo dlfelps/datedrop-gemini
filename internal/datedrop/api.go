@@ -85,3 +85,68 @@ func (h *Handler) Get(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(dd)
 }
+
+func (h *Handler) Update(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPut {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	path := r.URL.Path
+	const prefix = "/datedrops/"
+	if len(path) <= len(prefix) {
+		http.Error(w, "ID is required", http.StatusBadRequest)
+		return
+	}
+	id := path[len(prefix):]
+
+	var dd DateDrop
+	if err := json.NewDecoder(r.Body).Decode(&dd); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	dd.ID = id // Ensure ID from path is used
+
+	if err := dd.Validate(); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	if err := h.store.Update(&dd); err != nil {
+		if err == ErrNotFound {
+			http.Error(w, err.Error(), http.StatusNotFound)
+			return
+		}
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(dd)
+}
+
+func (h *Handler) Delete(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodDelete {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	path := r.URL.Path
+	const prefix = "/datedrops/"
+	if len(path) <= len(prefix) {
+		http.Error(w, "ID is required", http.StatusBadRequest)
+		return
+	}
+	id := path[len(prefix):]
+
+	if err := h.store.Delete(id); err != nil {
+		if err == ErrNotFound {
+			http.Error(w, err.Error(), http.StatusNotFound)
+			return
+		}
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.WriteHeader(http.StatusNoContent)
+}
