@@ -13,9 +13,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Project Scaffolding & Data Model' (Protocol in workflow.md) (7ec6173)
 
 ## Phase 2: Core API Implementation
-- [ ] Task: Implement Create DateDrop endpoint
-    - [ ] Write failing tests for Create DateDrop API
-    - [ ] Implement Create DateDrop handler
+- [x] Task: Implement Create DateDrop endpoint (be2ebc1)
+    - [x] Write failing tests for Create DateDrop API
+    - [x] Implement Create DateDrop handler
 - [ ] Task: Implement List and Get DateDrop endpoints
     - [ ] Write failing tests for List and Get APIs
     - [ ] Implement List and Get handlers
