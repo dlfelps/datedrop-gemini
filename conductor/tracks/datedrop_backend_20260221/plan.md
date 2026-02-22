@@ -28,9 +28,9 @@
 - [x] Task: Implement mock data ingestion script (b3903d2)
     - [x] Write failing tests for data ingestion logic
     - [x] Implement script to populate in-memory store from JSON/mock data
-- [ ] Task: Implement system reset functionality
-    - [ ] Write tests for system reset
-    - [ ] Implement endpoint/logic to clear in-memory data
+- [x] Task: Implement system reset functionality (518fec1)
+    - [x] Write tests for system reset
+    - [x] Implement endpoint/logic to clear in-memory data
 - [ ] Task: Final Integration Testing
     - [ ] Write and run end-to-end integration tests for the full backend flow
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Data Ingestion & Testing' (Protocol in workflow.md)
