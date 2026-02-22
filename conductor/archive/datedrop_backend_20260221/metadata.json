@@ -1,0 +1,8 @@
+{
+  "track_id": "datedrop_backend_20260221",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-02-21T21:32:57Z",
+  "updated_at": "2026-02-21T21:32:57Z",
+  "description": "Implement core DateDrop backend and mock data ingestion as specified in system design doc"
+}
