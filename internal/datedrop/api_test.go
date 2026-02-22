@@ -35,3 +35,98 @@ func TestCreateDateDropAPI(t *testing.T) {
 		t.Errorf("expected ID test-1, got %s", got.ID)
 	}
 }
+
+func TestListDateDropAPI(t *testing.T) {
+	s := NewInMemoryStore()
+	h := NewHandler(s)
+
+	s.Create(&DateDrop{ID: "1", User1ID: "u1", User2ID: "u2", Score: 0.5})
+	s.Create(&DateDrop{ID: "2", User1ID: "u3", User2ID: "u4", Score: 0.6})
+
+	req, _ := http.NewRequest("GET", "/datedrops", nil)
+	rr := httptest.NewRecorder()
+
+	http.HandlerFunc(h.List).ServeHTTP(rr, req)
+
+	if status := rr.Code; status != http.StatusOK {
+		t.Errorf("wrong status code: got %v want %v", status, http.StatusOK)
+	}
+
+	var got []DateDrop
+	json.Unmarshal(rr.Body.Bytes(), &got)
+	if len(got) != 2 {
+		t.Errorf("expected 2 items, got %d", len(got))
+	}
+}
+
+func TestGetDateDropAPI(t *testing.T) {
+	s := NewInMemoryStore()
+	h := NewHandler(s)
+
+	s.Create(&DateDrop{ID: "test-id", User1ID: "u1", User2ID: "u2", Score: 0.5})
+
+	req, _ := http.NewRequest("GET", "/datedrops/test-id", nil)
+	rr := httptest.NewRecorder()
+
+	// In a real server, we might use a router. Here we simulate it.
+	http.HandlerFunc(h.Get).ServeHTTP(rr, req)
+
+	if status := rr.Code; status != http.StatusOK {
+		t.Errorf("wrong status code: got %v want %v", status, http.StatusOK)
+	}
+
+	var got DateDrop
+	json.Unmarshal(rr.Body.Bytes(), &got)
+	if got.ID != "test-id" {
+		t.Errorf("expected ID test-id, got %s", got.ID)
+	}
+}
+
+func TestGetDateDropAPIErrors(t *testing.T) {
+	s := NewInMemoryStore()
+	h := NewHandler(s)
+
+	testCases := []struct {
+		name   string
+		path   string
+		status int
+	}{
+		{"Not Found", "/datedrops/missing", http.StatusNotFound},
+		{"ID Required", "/datedrops/", http.StatusBadRequest},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			req, _ := http.NewRequest("GET", tc.path, nil)
+			rr := httptest.NewRecorder()
+			http.HandlerFunc(h.Get).ServeHTTP(rr, req)
+			if status := rr.Code; status != tc.status {
+				t.Errorf("wrong status code: got %v want %v", status, tc.status)
+			}
+		})
+	}
+}
+
+func TestAPIMethodErrors(t *testing.T) {
+	h := NewHandler(nil)
+	testCases := []struct {
+		name    string
+		handler http.HandlerFunc
+		method  string
+	}{
+		{"Create wrong method", h.Create, "GET"},
+		{"List wrong method", h.List, "POST"},
+		{"Get wrong method", h.Get, "POST"},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			req, _ := http.NewRequest(tc.method, "/datedrops", nil)
+			rr := httptest.NewRecorder()
+			tc.handler.ServeHTTP(rr, req)
+			if status := rr.Code; status != http.StatusMethodNotAllowed {
+				t.Errorf("wrong status code: got %v want %v", status, http.StatusMethodNotAllowed)
+			}
+		})
+	}
+}
