@@ -16,9 +16,9 @@
 - [x] Task: Implement Create DateDrop endpoint (be2ebc1)
     - [x] Write failing tests for Create DateDrop API
     - [x] Implement Create DateDrop handler
-- [ ] Task: Implement List and Get DateDrop endpoints
-    - [ ] Write failing tests for List and Get APIs
-    - [ ] Implement List and Get handlers
+- [x] Task: Implement List and Get DateDrop endpoints (c092571)
+    - [x] Write failing tests for List and Get APIs
+    - [x] Implement List and Get handlers
 - [ ] Task: Implement Update and Delete DateDrop endpoints
     - [ ] Write failing tests for Update and Delete APIs
     - [ ] Implement Update and Delete handlers
