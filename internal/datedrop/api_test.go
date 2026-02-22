@@ -117,6 +117,7 @@ func TestAPIMethodErrors(t *testing.T) {
 		{"Create wrong method", h.Create, "GET"},
 		{"List wrong method", h.List, "POST"},
 		{"Get wrong method", h.Get, "POST"},
+		{"Reset wrong method", h.Reset, "GET"},
 	}
 
 	for _, tc := range testCases {
@@ -128,6 +129,18 @@ func TestAPIMethodErrors(t *testing.T) {
 				t.Errorf("wrong status code: got %v want %v", status, http.StatusMethodNotAllowed)
 			}
 		})
+	}
+}
+
+func TestIngestValidationFail(t *testing.T) {
+	s := NewInMemoryStore()
+	data := []DateDrop{
+		{ID: "m-1", User1ID: "", Score: 0.9},
+	}
+	payload, _ := json.Marshal(data)
+
+	if err := Ingest(s, payload); err == nil {
+		t.Error("expected error for invalid data")
 	}
 }
 
@@ -221,4 +234,25 @@ func TestUpdateDeleteErrors(t *testing.T) {
 			t.Errorf("expected 400, got %d", rr.Code)
 		}
 	})
+}
+
+func TestResetAPI(t *testing.T) {
+	s := NewInMemoryStore()
+	h := NewHandler(s)
+
+	s.Create(&DateDrop{ID: "1", User1ID: "u1", User2ID: "u2", Score: 0.5})
+
+	req, _ := http.NewRequest("POST", "/reset", nil)
+	rr := httptest.NewRecorder()
+
+	http.HandlerFunc(h.Reset).ServeHTTP(rr, req)
+
+	if status := rr.Code; status != http.StatusNoContent {
+		t.Errorf("wrong status code: got %v want %v", status, http.StatusNoContent)
+	}
+
+	all, _ := s.List()
+	if len(all) != 0 {
+		t.Errorf("expected 0 items, got %d", len(all))
+	}
 }

@@ -55,4 +55,14 @@ func TestInMemoryStore(t *testing.T) {
 	if err == nil {
 		t.Error("expected error getting deleted item, got nil")
 	}
+
+	// Reset
+	s.Create(&DateDrop{ID: "r1", User1ID: "a", User2ID: "b", Score: 0.5})
+	if err := s.Reset(); err != nil {
+		t.Fatalf("failed to reset: %v", err)
+	}
+	all, _ = s.List()
+	if len(all) != 0 {
+		t.Errorf("expected 0 items after reset, got %d", len(all))
+	}
 }

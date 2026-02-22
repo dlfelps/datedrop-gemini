@@ -17,6 +17,7 @@ type Store interface {
 	List() ([]*DateDrop, error)
 	Update(dd *DateDrop) error
 	Delete(id string) error
+	Reset() error
 }
 
 // InMemoryStore is a thread-safe in-memory implementation of the Store interface.
@@ -30,6 +31,14 @@ func NewInMemoryStore() *InMemoryStore {
 	return &InMemoryStore{
 		data: make(map[string]*DateDrop),
 	}
+}
+
+func (s *InMemoryStore) Reset() error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	s.data = make(map[string]*DateDrop)
+	return nil
 }
 
 func (s *InMemoryStore) Create(dd *DateDrop) error {

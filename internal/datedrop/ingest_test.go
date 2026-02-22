@@ -22,4 +22,8 @@ func TestIngest(t *testing.T) {
 	if len(all) != 2 {
 		t.Errorf("expected 2 items, got %d", len(all))
 	}
+
+	if err := Ingest(s, []byte("invalid json")); err == nil {
+		t.Error("expected error for invalid json")
+	}
 }
