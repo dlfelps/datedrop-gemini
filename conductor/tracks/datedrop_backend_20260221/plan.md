@@ -19,9 +19,9 @@
 - [x] Task: Implement List and Get DateDrop endpoints (c092571)
     - [x] Write failing tests for List and Get APIs
     - [x] Implement List and Get handlers
-- [ ] Task: Implement Update and Delete DateDrop endpoints
-    - [ ] Write failing tests for Update and Delete APIs
-    - [ ] Implement Update and Delete handlers
+- [x] Task: Implement Update and Delete DateDrop endpoints (0444fdf)
+    - [x] Write failing tests for Update and Delete APIs
+    - [x] Implement Update and Delete handlers
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Core API Implementation' (Protocol in workflow.md)
 
 ## Phase 3: Data Ingestion & Testing
